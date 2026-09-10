@@ -3282,7 +3282,7 @@ ConvertSelection(*) {
         layoutInfo := DetectSourceLayout(text)
         if layoutInfo.sourceCode = "" || layoutInfo.targetCode = ""
             return ""
-        return ConvertTextDynamic(text, layoutInfo.sourceCode, layoutInfo.targetCode)
+        return ConvertTextDynamic(text, layoutInfo)
     }
     
     convertedText := ReplaceSelection(convert)
@@ -3524,20 +3524,41 @@ BuildConversionMap(sourceCode, targetCode) {
 }
 
 ; Универсальная функция конвертации текста
-ConvertTextDynamic(text, sourceCode, targetCode) {
-    ; Построить таблицу преобразования
-    charMap := BuildConversionMap(sourceCode, targetCode)
+; Учитывает переключение раскладки посреди набора: символы исходной раскладки
+; переводятся в целевую, символы целевой (набранные после переключения) — обратно.
+; "Gj fyukbqcrb ghbdtn - 'nj Рш" → "По английски привет - это Hi"
+ConvertTextDynamic(text, layoutInfo) {
+    forwardMap := BuildConversionMap(layoutInfo.sourceCode, layoutInfo.targetCode)
+    reverseMap := BuildConversionMap(layoutInfo.targetCode, layoutInfo.sourceCode)
+    
+    ; Обратное направление различимо только когда раскладки разных алфавитов
+    bidirectional := layoutInfo.sourceCategory != layoutInfo.targetCategory
     
     result := ""
+    reverse := false
     
     Loop Parse, text {
         char := A_LoopField
         
-        ; Проверить наличие в таблице
+        ; Буква задаёт направление для себя и для следующих нейтральных символов (пунктуация, цифры)
+        if bidirectional {
+            category := GetCharCategory(Ord(char))
+            if category = layoutInfo.sourceCategory
+                reverse := false
+            else if category = layoutInfo.targetCategory
+                reverse := true
+        }
+        
+        charMap := reverse ? reverseMap : forwardMap
+        otherMap := reverse ? forwardMap : reverseMap
+        
         if charMap.Has(char) {
             result .= charMap[char]
+        } else if bidirectional && otherMap.Has(char) {
+            ; Символ есть только в другой раскладке — значит, набран в ней
+            result .= otherMap[char]
         } else {
-            ; Символ не в таблице - оставить как есть
+            ; Символ не в таблицах - оставить как есть
             result .= char
         }
     }
