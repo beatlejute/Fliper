@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <strong>A lightweight Windows utility that fixes text typed in the wrong keyboard layout</strong>
+  <strong>A lightweight Windows utility that fixes text typed in the wrong keyboard layout or with Caps Lock on</strong>
 </p>
 
 <p align="center">
-  Universal keyboard layout converter supporting 37 languages • Version 1.1.0
+  Universal keyboard layout & case converter supporting 37 languages • Version 1.2.0
 </p>
 
 ---
@@ -18,7 +18,8 @@
 
 - 🌍 **37 keyboard layouts** — Supports Latin, Cyrillic, Greek, Arabic, Hebrew, Georgian scripts
 - 🔄 **Auto-detection** — Automatically detects conversion direction based on text content
-- ⌨️ **Customizable hotkey** — Default: `Ctrl+Home`, fully configurable
+- 🔠 **Case flip** — Fixes text typed with Caps Lock on (`pRIVET` → `Privet`) and switches Caps Lock off
+- ⌨️ **Customizable hotkeys** — Defaults: `Ctrl+Home` (layout), `Ctrl+Alt+Home` (case), fully configurable
 - 📋 **Clipboard preservation** — Your clipboard content remains intact after conversion
 - 🚀 **Start with Windows** — Optional autorun at system startup
 - ⚙️ **System tray integration** — Simple settings interface accessible from tray icon
@@ -39,11 +40,14 @@
 
 ## 🎯 Use Case
 
-Ever typed a whole sentence only to realize your keyboard was in the wrong layout?
+Ever typed a whole sentence only to realize your keyboard was in the wrong layout — or that Caps Lock was on?
 
 ```
-Ghbdtn vbh!  →  Привет мир!
-Руддщ цщкдв! →  Hello world!
+Ghbdtn vbh!  →  Привет мир!     (Ctrl+Home)
+Руддщ цщкдв! →  Hello world!    (Ctrl+Home)
+
+пРИВЕТ МИР!  →  Привет мир!     (Ctrl+Alt+Home)
+hELLO WORLD! →  Hello world!    (Ctrl+Alt+Home)
 ```
 
 Fliper fixes this instantly — just select the text and press the hotkey.
@@ -63,14 +67,16 @@ Fliper fixes this instantly — just select the text and press the hotkey.
 ### Option 3: Compile from Source
 
 ```cmd
-"C:\Program Files\AutoHotkey\v2\Compiler\Ahk2Exe.exe" /in Fliper.ahk /out Fliper.exe
+"C:\Program Files\AutoHotkey\Compiler\Ahk2Exe.exe" /in Fliper.ahk /out Fliper.exe
 ```
 
 ## 🚀 Usage
 
-1. **Select** the text typed in the wrong layout
-2. **Press** the hotkey (default: `Ctrl+Home`)
+1. **Select** the text typed in the wrong layout or with Caps Lock on
+2. **Press** the hotkey — `Ctrl+Home` to convert the layout, `Ctrl+Alt+Home` to flip the case
 3. **Done!** — Text is automatically converted and replaced
+
+The case hotkey inverts every letter (`hELLO` → `Hello`), so pressing it again restores the original. If Caps Lock was on, Fliper switches it off so you can keep typing normally.
 
 ## ⚙️ Configuration
 
@@ -82,7 +88,8 @@ Access settings by:
 
 | Setting | Description |
 |---------|-------------|
-| **Hotkey** | Customize the keyboard shortcut for conversion |
+| **Layout hotkey** | Keyboard shortcut for layout conversion |
+| **Case hotkey** | Keyboard shortcut for case flipping |
 | **Autorun** | Enable/disable automatic startup with Windows |
 | **Language** | Select interface language (40 languages available) |
 
@@ -192,7 +199,7 @@ The application interface is available in **40 languages**:
 
 1. Captures selected text via clipboard
 2. Analyzes character composition to detect current layout (Latin, Cyrillic, Greek, Arabic, etc.)
-3. Maps each character using positional keyboard correspondence tables
+3. Maps each character using positional keyboard correspondence tables — or inverts its case for the case hotkey
 4. Replaces the selection with converted text
 5. Restores original clipboard content
 

@@ -8,11 +8,12 @@ Persistent
 
 ; Глобальные переменные
 global AppName := "Fliper"
-global AppVersion := "1.1.1"
+global AppVersion := "1.2.0"
 global SettingsDir := A_AppData . "\Fliper"
 global SettingsFile := SettingsDir . "\settings.ini"
-global CurrentHotkey := "^Home"  ; Ctrl+Home по умолчанию
-global CurrentLanguage := "en"   ; Язык интерфейса по умолчанию (English)
+global CurrentHotkey := "^Home"       ; Ctrl+Home по умолчанию — смена раскладки
+global CurrentCaseHotkey := "^!Home"  ; Ctrl+Alt+Home по умолчанию — смена регистра
+global CurrentLanguage := "en"        ; Язык интерфейса по умолчанию (English)
 global SettingsGui := ""
 
 ; ============================================================
@@ -73,21 +74,24 @@ Translations["ru"] := Map(
     "settings", "Настройки",
     "about", "О программе",
     "exit", "Выход",
-    "hotkey_label", "Горячая клавиша:",
+    "hotkey_label", "Горячая клавиша раскладки:",
+    "case_hotkey_label", "Горячая клавиша регистра:",
     "current_hotkey", "Текущий: ",
     "language_label", "Язык интерфейса:",
     "autorun_label", "Запускать вместе с Windows",
     "save_btn", "Сохранить",
     "cancel_btn", "Отмена",
     "close_btn", "Закрыть",
-    "hotkey_error", "Пожалуйста, укажите горячую клавишу.",
+    "hotkey_error", "Пожалуйста, укажите обе горячие клавиши.",
+    "hotkeys_same_error", "Горячие клавиши раскладки и регистра должны отличаться.",
     "hotkey_register_error", "Не удалось зарегистрировать горячую клавишу: ",
     "hotkey_used_error", "`n`nВозможно, она уже используется другим приложением.`n`n",
     "registry_error", "Ошибка записи в реестр:`n",
     "about_title", "О программе ",
     "about_desc", "Универсальный конвертер раскладок клавиатуры",
-    "about_hotkey", "Горячая клавиша: ",
-    "about_usage", "Выделите текст и нажмите горячую клавишу для преобразования раскладки.",
+    "about_hotkey", "Горячая клавиша раскладки: ",
+    "about_case_hotkey", "Горячая клавиша регистра: ",
+    "about_usage", "Выделите текст и нажмите горячую клавишу для преобразования раскладки или регистра.",
     "about_layouts", "Обнаруженные раскладки:",
     "about_no_layouts", "Поддерживаемые раскладки не обнаружены",
     "no_layouts_warning", "Не обнаружено поддерживаемых раскладок клавиатуры.`n`nПрограмма будет работать в ограниченном режиме с базовой конвертацией EN↔RU.",
@@ -108,21 +112,24 @@ Translations["en"] := Map(
     "settings", "Settings",
     "about", "About",
     "exit", "Exit",
-    "hotkey_label", "Hotkey:",
+    "hotkey_label", "Layout hotkey:",
+    "case_hotkey_label", "Case hotkey:",
     "current_hotkey", "Current: ",
     "language_label", "Interface language:",
     "autorun_label", "Start with Windows",
     "save_btn", "Save",
     "cancel_btn", "Cancel",
     "close_btn", "Close",
-    "hotkey_error", "Please specify a hotkey.",
+    "hotkey_error", "Please specify both hotkeys.",
+    "hotkeys_same_error", "Layout and case hotkeys must be different.",
     "hotkey_register_error", "Failed to register hotkey: ",
     "hotkey_used_error", "`n`nIt may already be in use by another application.`n`n",
     "registry_error", "Registry write error:`n",
     "about_title", "About ",
     "about_desc", "Universal keyboard layout converter",
-    "about_hotkey", "Hotkey: ",
-    "about_usage", "Select text and press the hotkey to convert the layout.",
+    "about_hotkey", "Layout hotkey: ",
+    "about_case_hotkey", "Case hotkey: ",
+    "about_usage", "Select text and press a hotkey to convert the layout or flip the case.",
     "about_layouts", "Detected layouts:",
     "about_no_layouts", "No supported layouts detected",
     "no_layouts_warning", "No supported keyboard layouts detected.`n`nThe program will work in limited mode with basic EN↔RU conversion.",
@@ -135,7 +142,7 @@ Translations["en"] := Map(
     "category_arabic", "Arabic",
     "category_hebrew", "Hebrew",
     "category_georgian", "Georgian",
-    "about_supported_langs", "30+ languages supported"
+    "about_supported_langs", "40+ languages supported"
 )
 
 ; Немецкие переводы
@@ -143,21 +150,24 @@ Translations["de"] := Map(
     "settings", "Einstellungen",
     "about", "Über",
     "exit", "Beenden",
-    "hotkey_label", "Tastenkombination:",
+    "hotkey_label", "Tastenkombination (Layout):",
+    "case_hotkey_label", "Tastenkombination (Groß-/Kleinschreibung):",
     "current_hotkey", "Aktuell: ",
     "language_label", "Oberflächensprache:",
     "autorun_label", "Mit Windows starten",
     "save_btn", "Speichern",
     "cancel_btn", "Abbrechen",
     "close_btn", "Schließen",
-    "hotkey_error", "Bitte geben Sie eine Tastenkombination an.",
+    "hotkey_error", "Bitte geben Sie beide Tastenkombinationen an.",
+    "hotkeys_same_error", "Die Tastenkombinationen für Layout und Groß-/Kleinschreibung müssen sich unterscheiden.",
     "hotkey_register_error", "Tastenkombination konnte nicht registriert werden: ",
     "hotkey_used_error", "`n`nSie wird möglicherweise bereits von einer anderen Anwendung verwendet.`n`n",
     "registry_error", "Fehler beim Schreiben in die Registry:`n",
     "about_title", "Über ",
     "about_desc", "Universeller Tastaturlayout-Konverter",
-    "about_hotkey", "Tastenkombination: ",
-    "about_usage", "Wählen Sie Text aus und drücken Sie die Tastenkombination, um das Layout zu konvertieren.",
+    "about_hotkey", "Tastenkombination (Layout): ",
+    "about_case_hotkey", "Tastenkombination (Groß-/Kleinschreibung): ",
+    "about_usage", "Wählen Sie Text aus und drücken Sie die Tastenkombination, um das Layout oder die Groß-/Kleinschreibung zu ändern.",
     "about_layouts", "Erkannte Layouts:",
     "about_no_layouts", "Keine unterstützten Layouts erkannt",
     "no_layouts_warning", "Keine unterstützten Tastaturlayouts erkannt.`n`nDas Programm arbeitet im eingeschränkten Modus mit einfacher EN↔RU-Konvertierung.",
@@ -178,21 +188,24 @@ Translations["fr"] := Map(
     "settings", "Paramètres",
     "about", "À propos",
     "exit", "Quitter",
-    "hotkey_label", "Raccourci clavier:",
+    "hotkey_label", "Raccourci (disposition):",
+    "case_hotkey_label", "Raccourci (casse):",
     "current_hotkey", "Actuel: ",
     "language_label", "Langue de l'interface:",
     "autorun_label", "Démarrer avec Windows",
     "save_btn", "Enregistrer",
     "cancel_btn", "Annuler",
     "close_btn", "Fermer",
-    "hotkey_error", "Veuillez spécifier un raccourci clavier.",
+    "hotkey_error", "Veuillez spécifier les deux raccourcis.",
+    "hotkeys_same_error", "Les raccourcis de disposition et de casse doivent être différents.",
     "hotkey_register_error", "Impossible d'enregistrer le raccourci: ",
     "hotkey_used_error", "`n`nIl est peut-être déjà utilisé par une autre application.`n`n",
     "registry_error", "Erreur d'écriture dans le registre:`n",
     "about_title", "À propos de ",
     "about_desc", "Convertisseur universel de disposition clavier",
-    "about_hotkey", "Raccourci: ",
-    "about_usage", "Sélectionnez le texte et appuyez sur le raccourci pour convertir la disposition.",
+    "about_hotkey", "Raccourci (disposition): ",
+    "about_case_hotkey", "Raccourci (casse): ",
+    "about_usage", "Sélectionnez le texte et appuyez sur un raccourci pour convertir la disposition ou inverser la casse.",
     "about_layouts", "Dispositions détectées:",
     "about_no_layouts", "Aucune disposition supportée détectée",
     "no_layouts_warning", "Aucune disposition clavier supportée détectée.`n`nLe programme fonctionnera en mode limité avec conversion EN↔RU de base.",
@@ -213,21 +226,24 @@ Translations["es"] := Map(
     "settings", "Configuración",
     "about", "Acerca de",
     "exit", "Salir",
-    "hotkey_label", "Tecla de acceso rápido:",
+    "hotkey_label", "Tecla de acceso rápido (diseño):",
+    "case_hotkey_label", "Tecla de acceso rápido (mayúsculas/minúsculas):",
     "current_hotkey", "Actual: ",
     "language_label", "Idioma de la interfaz:",
     "autorun_label", "Iniciar con Windows",
     "save_btn", "Guardar",
     "cancel_btn", "Cancelar",
     "close_btn", "Cerrar",
-    "hotkey_error", "Por favor, especifique una tecla de acceso rápido.",
+    "hotkey_error", "Por favor, especifique ambas teclas de acceso rápido.",
+    "hotkeys_same_error", "Las teclas de diseño y de mayúsculas/minúsculas deben ser diferentes.",
     "hotkey_register_error", "No se pudo registrar la tecla: ",
     "hotkey_used_error", "`n`nPuede que ya esté en uso por otra aplicación.`n`n",
     "registry_error", "Error al escribir en el registro:`n",
     "about_title", "Acerca de ",
     "about_desc", "Convertidor universal de diseño de teclado",
-    "about_hotkey", "Tecla de acceso: ",
-    "about_usage", "Seleccione el texto y presione la tecla para convertir el diseño.",
+    "about_hotkey", "Tecla de acceso (diseño): ",
+    "about_case_hotkey", "Tecla de acceso (mayúsculas/minúsculas): ",
+    "about_usage", "Seleccione el texto y presione una tecla para convertir el diseño o invertir mayúsculas/minúsculas.",
     "about_layouts", "Diseños detectados:",
     "about_no_layouts", "No se detectaron diseños compatibles",
     "no_layouts_warning", "No se detectaron diseños de teclado compatibles.`n`nEl programa funcionará en modo limitado con conversión básica EN↔RU.",
@@ -248,21 +264,24 @@ Translations["pt"] := Map(
     "settings", "Configurações",
     "about", "Sobre",
     "exit", "Sair",
-    "hotkey_label", "Tecla de atalho:",
+    "hotkey_label", "Tecla de atalho (layout):",
+    "case_hotkey_label", "Tecla de atalho (maiúsculas/minúsculas):",
     "current_hotkey", "Atual: ",
     "language_label", "Idioma da interface:",
     "autorun_label", "Iniciar com o Windows",
     "save_btn", "Salvar",
     "cancel_btn", "Cancelar",
     "close_btn", "Fechar",
-    "hotkey_error", "Por favor, especifique uma tecla de atalho.",
+    "hotkey_error", "Por favor, especifique ambas as teclas de atalho.",
+    "hotkeys_same_error", "As teclas de atalho de layout e de maiúsculas/minúsculas devem ser diferentes.",
     "hotkey_register_error", "Falha ao registrar tecla de atalho: ",
     "hotkey_used_error", "`n`nPode já estar em uso por outro aplicativo.`n`n",
     "registry_error", "Erro ao escrever no registro:`n",
     "about_title", "Sobre ",
     "about_desc", "Conversor universal de layout de teclado",
-    "about_hotkey", "Tecla de atalho: ",
-    "about_usage", "Selecione o texto e pressione a tecla de atalho para converter o layout.",
+    "about_hotkey", "Tecla de atalho (layout): ",
+    "about_case_hotkey", "Tecla de atalho (maiúsculas/minúsculas): ",
+    "about_usage", "Selecione o texto e pressione uma tecla de atalho para converter o layout ou inverter maiúsculas/minúsculas.",
     "about_layouts", "Layouts detectados:",
     "about_no_layouts", "Nenhum layout suportado detectado",
     "no_layouts_warning", "Nenhum layout de teclado suportado detectado.`n`nO programa funcionará em modo limitado com conversão básica EN↔RU.",
@@ -283,21 +302,24 @@ Translations["it"] := Map(
     "settings", "Impostazioni",
     "about", "Informazioni",
     "exit", "Esci",
-    "hotkey_label", "Tasto di scelta rapida:",
+    "hotkey_label", "Tasto rapido (layout):",
+    "case_hotkey_label", "Tasto rapido (maiuscole/minuscole):",
     "current_hotkey", "Attuale: ",
     "language_label", "Lingua dell'interfaccia:",
     "autorun_label", "Avvia con Windows",
     "save_btn", "Salva",
     "cancel_btn", "Annulla",
     "close_btn", "Chiudi",
-    "hotkey_error", "Per favore specifica un tasto rapido.",
+    "hotkey_error", "Per favore specifica entrambi i tasti rapidi.",
+    "hotkeys_same_error", "I tasti rapidi per layout e maiuscole/minuscole devono essere diversi.",
     "hotkey_register_error", "Impossibile registrare il tasto: ",
     "hotkey_used_error", "`n`nPotrebbe essere già in uso da un'altra applicazione.`n`n",
     "registry_error", "Errore di scrittura nel registro:`n",
     "about_title", "Informazioni su ",
     "about_desc", "Convertitore universale di layout tastiera",
-    "about_hotkey", "Tasto rapido: ",
-    "about_usage", "Seleziona il testo e premi il tasto per convertire il layout.",
+    "about_hotkey", "Tasto rapido (layout): ",
+    "about_case_hotkey", "Tasto rapido (maiuscole/minuscole): ",
+    "about_usage", "Seleziona il testo e premi un tasto rapido per convertire il layout o invertire maiuscole/minuscole.",
     "about_layouts", "Layout rilevati:",
     "about_no_layouts", "Nessun layout supportato rilevato",
     "no_layouts_warning", "Nessun layout di tastiera supportato rilevato.`n`nIl programma funzionerà in modalità limitata con conversione base EN↔RU.",
@@ -318,21 +340,24 @@ Translations["uk"] := Map(
     "settings", "Налаштування",
     "about", "Про програму",
     "exit", "Вихід",
-    "hotkey_label", "Гаряча клавіша:",
+    "hotkey_label", "Гаряча клавіша розкладки:",
+    "case_hotkey_label", "Гаряча клавіша регістру:",
     "current_hotkey", "Поточна: ",
     "language_label", "Мова інтерфейсу:",
     "autorun_label", "Запускати разом з Windows",
     "save_btn", "Зберегти",
     "cancel_btn", "Скасувати",
     "close_btn", "Закрити",
-    "hotkey_error", "Будь ласка, вкажіть гарячу клавішу.",
+    "hotkey_error", "Будь ласка, вкажіть обидві гарячі клавіші.",
+    "hotkeys_same_error", "Гарячі клавіші розкладки та регістру мають відрізнятися.",
     "hotkey_register_error", "Не вдалося зареєструвати гарячу клавішу: ",
     "hotkey_used_error", "`n`nМожливо, вона вже використовується іншою програмою.`n`n",
     "registry_error", "Помилка запису в реєстр:`n",
     "about_title", "Про програму ",
     "about_desc", "Універсальний конвертер розкладок клавіатури",
-    "about_hotkey", "Гаряча клавіша: ",
-    "about_usage", "Виділіть текст і натисніть гарячу клавішу для перетворення розкладки.",
+    "about_hotkey", "Гаряча клавіша розкладки: ",
+    "about_case_hotkey", "Гаряча клавіша регістру: ",
+    "about_usage", "Виділіть текст і натисніть гарячу клавішу для перетворення розкладки або регістру.",
     "about_layouts", "Виявлені розкладки:",
     "about_no_layouts", "Підтримувані розкладки не виявлено",
     "no_layouts_warning", "Не виявлено підтримуваних розкладок клавіатури.`n`nПрограма працюватиме в обмеженому режимі з базовою конвертацією EN↔RU.",
@@ -353,21 +378,24 @@ Translations["pl"] := Map(
     "settings", "Ustawienia",
     "about", "O programie",
     "exit", "Wyjście",
-    "hotkey_label", "Skrót klawiszowy:",
+    "hotkey_label", "Skrót (układ):",
+    "case_hotkey_label", "Skrót (wielkość liter):",
     "current_hotkey", "Aktualny: ",
     "language_label", "Język interfejsu:",
     "autorun_label", "Uruchom z Windows",
     "save_btn", "Zapisz",
     "cancel_btn", "Anuluj",
     "close_btn", "Zamknij",
-    "hotkey_error", "Proszę określić skrót klawiszowy.",
+    "hotkey_error", "Proszę określić oba skróty klawiszowe.",
+    "hotkeys_same_error", "Skróty dla układu i wielkości liter muszą być różne.",
     "hotkey_register_error", "Nie udało się zarejestrować skrótu: ",
     "hotkey_used_error", "`n`nMoże być już używany przez inną aplikację.`n`n",
     "registry_error", "Błąd zapisu do rejestru:`n",
     "about_title", "O programie ",
     "about_desc", "Uniwersalny konwerter układu klawiatury",
-    "about_hotkey", "Skrót: ",
-    "about_usage", "Zaznacz tekst i naciśnij skrót, aby przekonwertować układ.",
+    "about_hotkey", "Skrót (układ): ",
+    "about_case_hotkey", "Skrót (wielkość liter): ",
+    "about_usage", "Zaznacz tekst i naciśnij skrót, aby przekonwertować układ lub odwrócić wielkość liter.",
     "about_layouts", "Wykryte układy:",
     "about_no_layouts", "Nie wykryto obsługiwanych układów",
     "no_layouts_warning", "Nie wykryto obsługiwanych układów klawiatury.`n`nProgram będzie działał w trybie ograniczonym z podstawową konwersją EN↔RU.",
@@ -388,21 +416,24 @@ Translations["nl"] := Map(
     "settings", "Instellingen",
     "about", "Over",
     "exit", "Afsluiten",
-    "hotkey_label", "Sneltoets:",
+    "hotkey_label", "Sneltoets (indeling):",
+    "case_hotkey_label", "Sneltoets (hoofdletters):",
     "current_hotkey", "Huidig: ",
     "language_label", "Interfacetaal:",
     "autorun_label", "Starten met Windows",
     "save_btn", "Opslaan",
     "cancel_btn", "Annuleren",
     "close_btn", "Sluiten",
-    "hotkey_error", "Geef een sneltoets op.",
+    "hotkey_error", "Geef beide sneltoetsen op.",
+    "hotkeys_same_error", "De sneltoetsen voor indeling en hoofdletters moeten verschillen.",
     "hotkey_register_error", "Kan sneltoets niet registreren: ",
     "hotkey_used_error", "`n`nMogelijk al in gebruik door een andere toepassing.`n`n",
     "registry_error", "Fout bij schrijven naar register:`n",
     "about_title", "Over ",
     "about_desc", "Universele toetsenbordindeling converter",
-    "about_hotkey", "Sneltoets: ",
-    "about_usage", "Selecteer tekst en druk op de sneltoets om de indeling te converteren.",
+    "about_hotkey", "Sneltoets (indeling): ",
+    "about_case_hotkey", "Sneltoets (hoofdletters): ",
+    "about_usage", "Selecteer tekst en druk op een sneltoets om de indeling te converteren of hoofdletters om te wisselen.",
     "about_layouts", "Gedetecteerde indelingen:",
     "about_no_layouts", "Geen ondersteunde indelingen gedetecteerd",
     "no_layouts_warning", "Geen ondersteunde toetsenbordindelingen gedetecteerd.`n`nHet programma werkt in beperkte modus met basis EN↔RU conversie.",
@@ -423,21 +454,24 @@ Translations["tr"] := Map(
     "settings", "Ayarlar",
     "about", "Hakkında",
     "exit", "Çıkış",
-    "hotkey_label", "Kısayol tuşu:",
+    "hotkey_label", "Kısayol (düzen):",
+    "case_hotkey_label", "Kısayol (büyük/küçük harf):",
     "current_hotkey", "Mevcut: ",
     "language_label", "Arayüz dili:",
     "autorun_label", "Windows ile başlat",
     "save_btn", "Kaydet",
     "cancel_btn", "İptal",
     "close_btn", "Kapat",
-    "hotkey_error", "Lütfen bir kısayol tuşu belirtin.",
+    "hotkey_error", "Lütfen her iki kısayol tuşunu da belirtin.",
+    "hotkeys_same_error", "Düzen ve büyük/küçük harf kısayolları farklı olmalıdır.",
     "hotkey_register_error", "Kısayol tuşu kaydedilemedi: ",
     "hotkey_used_error", "`n`nBaşka bir uygulama tarafından kullanılıyor olabilir.`n`n",
     "registry_error", "Kayıt defterine yazma hatası:`n",
     "about_title", "Hakkında ",
     "about_desc", "Evrensel klavye düzeni dönüştürücü",
-    "about_hotkey", "Kısayol: ",
-    "about_usage", "Metni seçin ve düzeni dönüştürmek için kısayol tuşuna basın.",
+    "about_hotkey", "Kısayol (düzen): ",
+    "about_case_hotkey", "Kısayol (büyük/küçük harf): ",
+    "about_usage", "Metni seçin ve düzeni dönüştürmek veya büyük/küçük harfi değiştirmek için kısayol tuşuna basın.",
     "about_layouts", "Algılanan düzenler:",
     "about_no_layouts", "Desteklenen düzen algılanmadı",
     "no_layouts_warning", "Desteklenen klavye düzeni algılanmadı.`n`nProgram temel EN↔RU dönüşümü ile sınırlı modda çalışacak.",
@@ -458,21 +492,24 @@ Translations["zh"] := Map(
     "settings", "设置",
     "about", "关于",
     "exit", "退出",
-    "hotkey_label", "快捷键:",
+    "hotkey_label", "快捷键（布局）:",
+    "case_hotkey_label", "快捷键（大小写）:",
     "current_hotkey", "当前: ",
     "language_label", "界面语言:",
     "autorun_label", "开机启动",
     "save_btn", "保存",
     "cancel_btn", "取消",
     "close_btn", "关闭",
-    "hotkey_error", "请指定快捷键。",
+    "hotkey_error", "请指定两个快捷键。",
+    "hotkeys_same_error", "布局快捷键和大小写快捷键必须不同。",
     "hotkey_register_error", "无法注册快捷键: ",
     "hotkey_used_error", "`n`n可能已被其他应用程序使用。`n`n",
     "registry_error", "写入注册表错误:`n",
     "about_title", "关于 ",
     "about_desc", "通用键盘布局转换器",
-    "about_hotkey", "快捷键: ",
-    "about_usage", "选择文本并按快捷键转换布局。",
+    "about_hotkey", "快捷键（布局）: ",
+    "about_case_hotkey", "快捷键（大小写）: ",
+    "about_usage", "选择文本并按快捷键转换布局或切换大小写。",
     "about_layouts", "检测到的布局:",
     "about_no_layouts", "未检测到支持的布局",
     "no_layouts_warning", "未检测到支持的键盘布局。`n`n程序将在有限模式下运行，仅支持基本的EN↔RU转换。",
@@ -493,21 +530,24 @@ Translations["ja"] := Map(
     "settings", "設定",
     "about", "について",
     "exit", "終了",
-    "hotkey_label", "ホットキー:",
+    "hotkey_label", "ホットキー（レイアウト）:",
+    "case_hotkey_label", "ホットキー（大文字/小文字）:",
     "current_hotkey", "現在: ",
     "language_label", "インターフェース言語:",
     "autorun_label", "Windowsと同時に起動",
     "save_btn", "保存",
     "cancel_btn", "キャンセル",
     "close_btn", "閉じる",
-    "hotkey_error", "ホットキーを指定してください。",
+    "hotkey_error", "両方のホットキーを指定してください。",
+    "hotkeys_same_error", "レイアウトと大文字/小文字のホットキーは異なる必要があります。",
     "hotkey_register_error", "ホットキーの登録に失敗しました: ",
     "hotkey_used_error", "`n`n他のアプリケーションで使用されている可能性があります。`n`n",
     "registry_error", "レジストリ書き込みエラー:`n",
     "about_title", "について ",
     "about_desc", "ユニバーサルキーボードレイアウトコンバーター",
-    "about_hotkey", "ホットキー: ",
-    "about_usage", "テキストを選択してホットキーを押すとレイアウトが変換されます。",
+    "about_hotkey", "ホットキー（レイアウト）: ",
+    "about_case_hotkey", "ホットキー（大文字/小文字）: ",
+    "about_usage", "テキストを選択してホットキーを押すと、レイアウトの変換または大文字/小文字の切り替えができます。",
     "about_layouts", "検出されたレイアウト:",
     "about_no_layouts", "サポートされているレイアウトが検出されませんでした",
     "no_layouts_warning", "サポートされているキーボードレイアウトが検出されませんでした。`n`n基本的なEN↔RU変換の制限モードで動作します。",
@@ -528,21 +568,24 @@ Translations["cs"] := Map(
     "settings", "Nastavení",
     "about", "O aplikaci",
     "exit", "Ukončit",
-    "hotkey_label", "Klávesová zkratka:",
+    "hotkey_label", "Zkratka (rozložení):",
+    "case_hotkey_label", "Zkratka (velikost písmen):",
     "current_hotkey", "Aktuální: ",
     "language_label", "Jazyk rozhraní:",
     "autorun_label", "Spustit s Windows",
     "save_btn", "Uložit",
     "cancel_btn", "Zrušit",
     "close_btn", "Zavřít",
-    "hotkey_error", "Zadejte klávesovou zkratku.",
+    "hotkey_error", "Zadejte obě klávesové zkratky.",
+    "hotkeys_same_error", "Zkratky pro rozložení a velikost písmen se musí lišit.",
     "hotkey_register_error", "Nepodařilo se zaregistrovat zkratku: ",
     "hotkey_used_error", "`n`nMožná je již používána jinou aplikací.`n`n",
     "registry_error", "Chyba zápisu do registru:`n",
     "about_title", "O aplikaci ",
     "about_desc", "Univerzální převodník rozložení klávesnice",
-    "about_hotkey", "Zkratka: ",
-    "about_usage", "Vyberte text a stiskněte zkratku pro převod rozložení.",
+    "about_hotkey", "Zkratka (rozložení): ",
+    "about_case_hotkey", "Zkratka (velikost písmen): ",
+    "about_usage", "Vyberte text a stiskněte zkratku pro převod rozložení nebo změnu velikosti písmen.",
     "about_layouts", "Zjištěná rozložení:",
     "about_no_layouts", "Nebylo zjištěno žádné podporované rozložení",
     "no_layouts_warning", "Nebylo zjištěno žádné podporované rozložení klávesnice.`n`nProgram bude pracovat v omezeném režimu se základním převodem EN↔RU.",
@@ -563,21 +606,24 @@ Translations["sk"] := Map(
     "settings", "Nastavenia",
     "about", "O aplikácii",
     "exit", "Ukončiť",
-    "hotkey_label", "Klávesová skratka:",
+    "hotkey_label", "Skratka (rozloženie):",
+    "case_hotkey_label", "Skratka (veľkosť písmen):",
     "current_hotkey", "Aktuálna: ",
     "language_label", "Jazyk rozhrania:",
     "autorun_label", "Spustiť s Windows",
     "save_btn", "Uložiť",
     "cancel_btn", "Zrušiť",
     "close_btn", "Zavrieť",
-    "hotkey_error", "Zadajte klávesovú skratku.",
+    "hotkey_error", "Zadajte obe klávesové skratky.",
+    "hotkeys_same_error", "Skratky pre rozloženie a veľkosť písmen sa musia líšiť.",
     "hotkey_register_error", "Nepodarilo sa zaregistrovať skratku: ",
     "hotkey_used_error", "`n`nMožno je už používaná inou aplikáciou.`n`n",
     "registry_error", "Chyba zápisu do registra:`n",
     "about_title", "O aplikácii ",
     "about_desc", "Univerzálny prevodník rozloženia klávesnice",
-    "about_hotkey", "Skratka: ",
-    "about_usage", "Vyberte text a stlačte skratku pre prevod rozloženia.",
+    "about_hotkey", "Skratka (rozloženie): ",
+    "about_case_hotkey", "Skratka (veľkosť písmen): ",
+    "about_usage", "Vyberte text a stlačte skratku pre prevod rozloženia alebo zmenu veľkosti písmen.",
     "about_layouts", "Zistené rozloženia:",
     "about_no_layouts", "Nebolo zistené žiadne podporované rozloženie",
     "no_layouts_warning", "Nebolo zistené žiadne podporované rozloženie klávesnice.`n`nProgram bude pracovať v obmedzenom režime so základným prevodom EN↔RU.",
@@ -598,21 +644,24 @@ Translations["sl"] := Map(
     "settings", "Nastavitve",
     "about", "O programu",
     "exit", "Izhod",
-    "hotkey_label", "Bližnjica:",
+    "hotkey_label", "Bližnjica (razporeditev):",
+    "case_hotkey_label", "Bližnjica (velikost črk):",
     "current_hotkey", "Trenutna: ",
     "language_label", "Jezik vmesnika:",
     "autorun_label", "Zaženi z Windows",
     "save_btn", "Shrani",
     "cancel_btn", "Prekliči",
     "close_btn", "Zapri",
-    "hotkey_error", "Navedite bližnjico.",
+    "hotkey_error", "Navedite obe bližnjici.",
+    "hotkeys_same_error", "Bližnjici za razporeditev in velikost črk se morata razlikovati.",
     "hotkey_register_error", "Bližnjice ni bilo mogoče registrirati: ",
     "hotkey_used_error", "`n`nMorda jo že uporablja druga aplikacija.`n`n",
     "registry_error", "Napaka pri pisanju v register:`n",
     "about_title", "O programu ",
     "about_desc", "Univerzalni pretvornik razporeditve tipkovnice",
-    "about_hotkey", "Bližnjica: ",
-    "about_usage", "Izberite besedilo in pritisnite bližnjico za pretvorbo razporeditve.",
+    "about_hotkey", "Bližnjica (razporeditev): ",
+    "about_case_hotkey", "Bližnjica (velikost črk): ",
+    "about_usage", "Izberite besedilo in pritisnite bližnjico za pretvorbo razporeditve ali zamenjavo velikosti črk.",
     "about_layouts", "Zaznane razporeditve:",
     "about_no_layouts", "Ni zaznanih podprtih razporeditev",
     "no_layouts_warning", "Ni zaznanih podprtih razporeditev tipkovnice.`n`nProgram bo deloval v omejenem načinu z osnovno pretvorbo EN↔RU.",
@@ -633,21 +682,24 @@ Translations["hu"] := Map(
     "settings", "Beállítások",
     "about", "Névjegy",
     "exit", "Kilépés",
-    "hotkey_label", "Gyorsbillentyű:",
+    "hotkey_label", "Gyorsbillentyű (kiosztás):",
+    "case_hotkey_label", "Gyorsbillentyű (kis-/nagybetű):",
     "current_hotkey", "Jelenlegi: ",
     "language_label", "Felület nyelve:",
     "autorun_label", "Indítás a Windows-szal",
     "save_btn", "Mentés",
     "cancel_btn", "Mégse",
     "close_btn", "Bezárás",
-    "hotkey_error", "Adjon meg egy gyorsbillentyűt.",
+    "hotkey_error", "Adja meg mindkét gyorsbillentyűt.",
+    "hotkeys_same_error", "A kiosztás és a kis-/nagybetű gyorsbillentyűjének különböznie kell.",
     "hotkey_register_error", "Nem sikerült regisztrálni a gyorsbillentyűt: ",
     "hotkey_used_error", "`n`nLehet, hogy már egy másik alkalmazás használja.`n`n",
     "registry_error", "Hiba a registry írása közben:`n",
     "about_title", "Névjegy ",
     "about_desc", "Univerzális billentyűzet-elrendezés konverter",
-    "about_hotkey", "Gyorsbillentyű: ",
-    "about_usage", "Jelölje ki a szöveget és nyomja meg a gyorsbillentyűt az elrendezés konvertálásához.",
+    "about_hotkey", "Gyorsbillentyű (kiosztás): ",
+    "about_case_hotkey", "Gyorsbillentyű (kis-/nagybetű): ",
+    "about_usage", "Jelölje ki a szöveget és nyomja meg a gyorsbillentyűt a kiosztás konvertálásához vagy a kis-/nagybetű váltásához.",
     "about_layouts", "Észlelt elrendezések:",
     "about_no_layouts", "Nem észlelhető támogatott elrendezés",
     "no_layouts_warning", "Nem észlelhető támogatott billentyűzet-elrendezés.`n`nA program korlátozott módban fog működni alapvető EN↔RU konverzióval.",
@@ -668,21 +720,24 @@ Translations["ro"] := Map(
     "settings", "Setări",
     "about", "Despre",
     "exit", "Ieșire",
-    "hotkey_label", "Tastă rapidă:",
+    "hotkey_label", "Tastă rapidă (aranjament):",
+    "case_hotkey_label", "Tastă rapidă (majuscule/minuscule):",
     "current_hotkey", "Actuală: ",
     "language_label", "Limba interfeței:",
     "autorun_label", "Pornire cu Windows",
     "save_btn", "Salvează",
     "cancel_btn", "Anulează",
     "close_btn", "Închide",
-    "hotkey_error", "Specificați o tastă rapidă.",
+    "hotkey_error", "Specificați ambele taste rapide.",
+    "hotkeys_same_error", "Tastele rapide pentru aranjament și majuscule/minuscule trebuie să fie diferite.",
     "hotkey_register_error", "Nu s-a putut înregistra tasta rapidă: ",
     "hotkey_used_error", "`n`nPoate fi deja folosită de altă aplicație.`n`n",
     "registry_error", "Eroare la scrierea în registru:`n",
     "about_title", "Despre ",
     "about_desc", "Convertor universal de aranjament tastatură",
-    "about_hotkey", "Tastă rapidă: ",
-    "about_usage", "Selectați textul și apăsați tasta rapidă pentru a converti aranjamentul.",
+    "about_hotkey", "Tastă rapidă (aranjament): ",
+    "about_case_hotkey", "Tastă rapidă (majuscule/minuscule): ",
+    "about_usage", "Selectați textul și apăsați tasta rapidă pentru a converti aranjamentul sau a inversa majusculele/minusculele.",
     "about_layouts", "Aranjamente detectate:",
     "about_no_layouts", "Nu s-au detectat aranjamente suportate",
     "no_layouts_warning", "Nu s-au detectat aranjamente de tastatură suportate.`n`nProgramul va funcționa în mod limitat cu conversie de bază EN↔RU.",
@@ -703,21 +758,24 @@ Translations["hr"] := Map(
     "settings", "Postavke",
     "about", "O programu",
     "exit", "Izlaz",
-    "hotkey_label", "Prečac:",
+    "hotkey_label", "Prečac (raspored):",
+    "case_hotkey_label", "Prečac (velika/mala slova):",
     "current_hotkey", "Trenutni: ",
     "language_label", "Jezik sučelja:",
     "autorun_label", "Pokreni s Windowsom",
     "save_btn", "Spremi",
     "cancel_btn", "Odustani",
     "close_btn", "Zatvori",
-    "hotkey_error", "Navedite prečac.",
+    "hotkey_error", "Navedite oba prečaca.",
+    "hotkeys_same_error", "Prečaci za raspored i velika/mala slova moraju se razlikovati.",
     "hotkey_register_error", "Nije moguće registrirati prečac: ",
     "hotkey_used_error", "`n`nMožda ga već koristi druga aplikacija.`n`n",
     "registry_error", "Pogreška pri pisanju u registar:`n",
     "about_title", "O programu ",
     "about_desc", "Univerzalni pretvarač rasporeda tipkovnice",
-    "about_hotkey", "Prečac: ",
-    "about_usage", "Odaberite tekst i pritisnite prečac za pretvaranje rasporeda.",
+    "about_hotkey", "Prečac (raspored): ",
+    "about_case_hotkey", "Prečac (velika/mala slova): ",
+    "about_usage", "Odaberite tekst i pritisnite prečac za pretvaranje rasporeda ili zamjenu velikih/malih slova.",
     "about_layouts", "Otkriveni rasporedi:",
     "about_no_layouts", "Nije otkriven nijedan podržani raspored",
     "no_layouts_warning", "Nije otkriven nijedan podržani raspored tipkovnice.`n`nProgram će raditi u ograničenom načinu s osnovnom EN↔RU konverzijom.",
@@ -738,21 +796,24 @@ Translations["fi"] := Map(
     "settings", "Asetukset",
     "about", "Tietoja",
     "exit", "Poistu",
-    "hotkey_label", "Pikanäppäin:",
+    "hotkey_label", "Pikanäppäin (asettelu):",
+    "case_hotkey_label", "Pikanäppäin (kirjainkoko):",
     "current_hotkey", "Nykyinen: ",
     "language_label", "Käyttöliittymän kieli:",
     "autorun_label", "Käynnistä Windowsin kanssa",
     "save_btn", "Tallenna",
     "cancel_btn", "Peruuta",
     "close_btn", "Sulje",
-    "hotkey_error", "Määritä pikanäppäin.",
+    "hotkey_error", "Määritä molemmat pikanäppäimet.",
+    "hotkeys_same_error", "Asettelun ja kirjainkoon pikanäppäinten on oltava erilaiset.",
     "hotkey_register_error", "Pikanäppäintä ei voitu rekisteröidä: ",
     "hotkey_used_error", "`n`nSitä saattaa jo käyttää toinen sovellus.`n`n",
     "registry_error", "Virhe rekisteriin kirjoitettaessa:`n",
     "about_title", "Tietoja ",
     "about_desc", "Universaali näppäimistöasettelun muunnin",
-    "about_hotkey", "Pikanäppäin: ",
-    "about_usage", "Valitse teksti ja paina pikanäppäintä muuntaaksesi asettelun.",
+    "about_hotkey", "Pikanäppäin (asettelu): ",
+    "about_case_hotkey", "Pikanäppäin (kirjainkoko): ",
+    "about_usage", "Valitse teksti ja paina pikanäppäintä muuntaaksesi asettelun tai vaihtaaksesi kirjainkoon.",
     "about_layouts", "Havaitut asettelut:",
     "about_no_layouts", "Tuettuja asetteluja ei havaittu",
     "no_layouts_warning", "Tuettuja näppäimistöasetteluja ei havaittu.`n`nOhjelma toimii rajoitetussa tilassa perus EN↔RU-muunnoksella.",
@@ -773,21 +834,24 @@ Translations["sv"] := Map(
     "settings", "Inställningar",
     "about", "Om",
     "exit", "Avsluta",
-    "hotkey_label", "Snabbtangent:",
+    "hotkey_label", "Snabbtangent (layout):",
+    "case_hotkey_label", "Snabbtangent (versaler/gemener):",
     "current_hotkey", "Aktuell: ",
     "language_label", "Gränssnittsspråk:",
     "autorun_label", "Starta med Windows",
     "save_btn", "Spara",
     "cancel_btn", "Avbryt",
     "close_btn", "Stäng",
-    "hotkey_error", "Ange en snabbtangent.",
+    "hotkey_error", "Ange båda snabbtangenterna.",
+    "hotkeys_same_error", "Snabbtangenterna för layout och versaler/gemener måste vara olika.",
     "hotkey_register_error", "Kunde inte registrera snabbtangenten: ",
     "hotkey_used_error", "`n`nDen kanske redan används av ett annat program.`n`n",
     "registry_error", "Fel vid skrivning till registret:`n",
     "about_title", "Om ",
     "about_desc", "Universell tangentbordslayoutkonverterare",
-    "about_hotkey", "Snabbtangent: ",
-    "about_usage", "Markera text och tryck på snabbtangenten för att konvertera layouten.",
+    "about_hotkey", "Snabbtangent (layout): ",
+    "about_case_hotkey", "Snabbtangent (versaler/gemener): ",
+    "about_usage", "Markera text och tryck på en snabbtangent för att konvertera layouten eller växla versaler/gemener.",
     "about_layouts", "Upptäckta layouter:",
     "about_no_layouts", "Inga stödda layouter upptäcktes",
     "no_layouts_warning", "Inga stödda tangentbordslayouter upptäcktes.`n`nProgrammet kommer att fungera i begränsat läge med grundläggande EN↔RU-konvertering.",
@@ -808,21 +872,24 @@ Translations["no"] := Map(
     "settings", "Innstillinger",
     "about", "Om",
     "exit", "Avslutt",
-    "hotkey_label", "Hurtigtast:",
+    "hotkey_label", "Hurtigtast (layout):",
+    "case_hotkey_label", "Hurtigtast (store/små bokstaver):",
     "current_hotkey", "Gjeldende: ",
     "language_label", "Grensesnittspråk:",
     "autorun_label", "Start med Windows",
     "save_btn", "Lagre",
     "cancel_btn", "Avbryt",
     "close_btn", "Lukk",
-    "hotkey_error", "Angi en hurtigtast.",
+    "hotkey_error", "Angi begge hurtigtastene.",
+    "hotkeys_same_error", "Hurtigtastene for layout og store/små bokstaver må være forskjellige.",
     "hotkey_register_error", "Kunne ikke registrere hurtigtasten: ",
     "hotkey_used_error", "`n`nDen brukes kanskje allerede av et annet program.`n`n",
     "registry_error", "Feil ved skriving til registret:`n",
     "about_title", "Om ",
     "about_desc", "Universell tastaturlayoutkonverterer",
-    "about_hotkey", "Hurtigtast: ",
-    "about_usage", "Merk tekst og trykk hurtigtasten for å konvertere layouten.",
+    "about_hotkey", "Hurtigtast (layout): ",
+    "about_case_hotkey", "Hurtigtast (store/små bokstaver): ",
+    "about_usage", "Merk tekst og trykk en hurtigtast for å konvertere layouten eller bytte store/små bokstaver.",
     "about_layouts", "Oppdagede layouter:",
     "about_no_layouts", "Ingen støttede layouter oppdaget",
     "no_layouts_warning", "Ingen støttede tastaturlayouter oppdaget.`n`nProgrammet vil fungere i begrenset modus med grunnleggende EN↔RU-konvertering.",
@@ -843,21 +910,24 @@ Translations["da"] := Map(
     "settings", "Indstillinger",
     "about", "Om",
     "exit", "Afslut",
-    "hotkey_label", "Genvejstast:",
+    "hotkey_label", "Genvejstast (layout):",
+    "case_hotkey_label", "Genvejstast (store/små bogstaver):",
     "current_hotkey", "Aktuel: ",
     "language_label", "Grænsefladesprog:",
     "autorun_label", "Start med Windows",
     "save_btn", "Gem",
     "cancel_btn", "Annuller",
     "close_btn", "Luk",
-    "hotkey_error", "Angiv en genvejstast.",
+    "hotkey_error", "Angiv begge genvejstaster.",
+    "hotkeys_same_error", "Genvejstasterne for layout og store/små bogstaver skal være forskellige.",
     "hotkey_register_error", "Kunne ikke registrere genvejstasten: ",
     "hotkey_used_error", "`n`nDen bruges måske allerede af et andet program.`n`n",
     "registry_error", "Fejl ved skrivning til registret:`n",
     "about_title", "Om ",
     "about_desc", "Universel tastaturlayoutkonverter",
-    "about_hotkey", "Genvejstast: ",
-    "about_usage", "Vælg tekst og tryk på genvejstasten for at konvertere layoutet.",
+    "about_hotkey", "Genvejstast (layout): ",
+    "about_case_hotkey", "Genvejstast (store/små bogstaver): ",
+    "about_usage", "Vælg tekst og tryk på en genvejstast for at konvertere layoutet eller skifte store/små bogstaver.",
     "about_layouts", "Registrerede layouts:",
     "about_no_layouts", "Ingen understøttede layouts registreret",
     "no_layouts_warning", "Ingen understøttede tastaturlayouts registreret.`n`nProgrammet vil fungere i begrænset tilstand med grundlæggende EN↔RU-konvertering.",
@@ -878,21 +948,24 @@ Translations["is"] := Map(
     "settings", "Stillingar",
     "about", "Um",
     "exit", "Hætta",
-    "hotkey_label", "Flýtilykill:",
+    "hotkey_label", "Flýtilykill (uppsetning):",
+    "case_hotkey_label", "Flýtilykill (há-/lágstafir):",
     "current_hotkey", "Núverandi: ",
     "language_label", "Viðmótsmál:",
     "autorun_label", "Ræsa með Windows",
     "save_btn", "Vista",
     "cancel_btn", "Hætta við",
     "close_btn", "Loka",
-    "hotkey_error", "Tilgreindu flýtilykil.",
+    "hotkey_error", "Tilgreindu báða flýtilyklana.",
+    "hotkeys_same_error", "Flýtilyklar fyrir uppsetningu og há-/lágstafi verða að vera ólíkir.",
     "hotkey_register_error", "Ekki tókst að skrá flýtilykil: ",
     "hotkey_used_error", "`n`nHann gæti þegar verið í notkun af öðru forriti.`n`n",
     "registry_error", "Villa við að skrifa í skrásetninguna:`n",
     "about_title", "Um ",
     "about_desc", "Alhliða lyklaborðsuppsetningarbreytir",
-    "about_hotkey", "Flýtilykill: ",
-    "about_usage", "Veldu texta og ýttu á flýtilykilinn til að breyta uppsetningu.",
+    "about_hotkey", "Flýtilykill (uppsetning): ",
+    "about_case_hotkey", "Flýtilykill (há-/lágstafir): ",
+    "about_usage", "Veldu texta og ýttu á flýtilykil til að breyta uppsetningu eða víxla há-/lágstöfum.",
     "about_layouts", "Greindar uppsetningar:",
     "about_no_layouts", "Engar studdar uppsetningar greindust",
     "no_layouts_warning", "Engar studdar lyklaborðsuppsetningar greindust.`n`nForritið mun starfa í takmörkuðum ham með grunnbreytingu EN↔RU.",
@@ -2778,8 +2851,9 @@ Init() {
     ; Настроить трей
     SetupTray()
     
-    ; Зарегистрировать хоткей
-    RegisterHotkey(CurrentHotkey)
+    ; Зарегистрировать хоткеи
+    RegisterHotkey(CurrentHotkey, ConvertSelection)
+    RegisterHotkey(CurrentCaseHotkey, FlipCaseSelection)
 }
 
 ; ============================================================
@@ -2787,10 +2861,11 @@ Init() {
 ; ============================================================
 
 LoadSettings() {
-    global CurrentHotkey, CurrentLanguage
+    global CurrentHotkey, CurrentCaseHotkey, CurrentLanguage
     
     if FileExist(SettingsFile) {
         CurrentHotkey := IniRead(SettingsFile, "Hotkey", "Key", "^Home")
+        CurrentCaseHotkey := IniRead(SettingsFile, "Hotkey", "CaseKey", "^!Home")
         CurrentLanguage := IniRead(SettingsFile, "General", "Language", "en")
     } else {
         ; Создать файл настроек по умолчанию
@@ -2799,9 +2874,10 @@ LoadSettings() {
 }
 
 SaveSettings() {
-    global CurrentHotkey, CurrentLanguage
+    global CurrentHotkey, CurrentCaseHotkey, CurrentLanguage
     
     IniWrite(CurrentHotkey, SettingsFile, "Hotkey", "Key")
+    IniWrite(CurrentCaseHotkey, SettingsFile, "Hotkey", "CaseKey")
     IniWrite(CurrentLanguage, SettingsFile, "General", "Language")
     IniWrite(IsAutorunEnabled() ? "1" : "0", SettingsFile, "Startup", "AutoRun")
 }
@@ -2884,8 +2960,9 @@ ShowAbout(*) {
     AboutGui.SetFont("s10 norm")
     AboutGui.Add("Text", "Center w300 y+10", GetText("about_desc"))
     
-    ; Горячая клавиша
+    ; Горячие клавиши
     AboutGui.Add("Text", "Center w300 y+15", GetText("about_hotkey") . FormatHotkey(CurrentHotkey))
+    AboutGui.Add("Text", "Center w300 y+5", GetText("about_case_hotkey") . FormatHotkey(CurrentCaseHotkey))
     
     ; Инструкция
     AboutGui.Add("Text", "Center w300 y+10", GetText("about_usage"))
@@ -2960,7 +3037,7 @@ ExitApp(*) {
 ; ============================================================
 
 ShowSettingsGui(*) {
-    global SettingsGui, CurrentHotkey, CurrentLanguage, AvailableLanguages
+    global SettingsGui, CurrentHotkey, CurrentCaseHotkey, CurrentLanguage, AvailableLanguages
     
     ; Закрыть предыдущее окно если открыто
     if SettingsGui {
@@ -2970,10 +3047,15 @@ ShowSettingsGui(*) {
     SettingsGui := Gui("+AlwaysOnTop", AppName . " - " . GetText("settings"))
     SettingsGui.SetFont("s10")
     
-    ; Горячая клавиша
+    ; Горячая клавиша смены раскладки
     SettingsGui.Add("Text", , GetText("hotkey_label"))
-    hotkeyCtrl := SettingsGui.Add("Hotkey", "vNewHotkey w200", CurrentHotkey)
+    SettingsGui.Add("Hotkey", "vNewHotkey w200", CurrentHotkey)
     SettingsGui.Add("Text", "vCurrentHotkeyLabel", GetText("current_hotkey") . FormatHotkey(CurrentHotkey))
+    
+    ; Горячая клавиша смены регистра
+    SettingsGui.Add("Text", "y+10", GetText("case_hotkey_label"))
+    SettingsGui.Add("Hotkey", "vNewCaseHotkey w200", CurrentCaseHotkey)
+    SettingsGui.Add("Text", "vCurrentCaseHotkeyLabel", GetText("current_hotkey") . FormatHotkey(CurrentCaseHotkey))
     
     ; Язык интерфейса - динамический список всех доступных языков
     SettingsGui.Add("Text", "y+15", GetText("language_label"))
@@ -3023,27 +3105,30 @@ GetAvailableLanguages() {
 }
 
 SaveSettingsGui(*) {
-    global SettingsGui, CurrentHotkey, CurrentLanguage, AvailableLanguages
+    global SettingsGui, CurrentLanguage, AvailableLanguages
     
     ; Получить значения из GUI
     newHotkey := SettingsGui["NewHotkey"].Value
+    newCaseHotkey := SettingsGui["NewCaseHotkey"].Value
     newLanguageIndex := SettingsGui["NewLanguage"].Value
     autorunEnabled := SettingsGui["AutorunEnabled"].Value
     
     ; Преобразовать индекс языка в код используя массив доступных языков
     newLanguage := AvailableLanguages[newLanguageIndex]
     
-    ; Валидация хоткея
-    if newHotkey = "" {
+    ; Валидация хоткеев
+    if newHotkey = "" || newCaseHotkey = "" {
         MsgBox(GetText("hotkey_error"), AppName, "Icon!")
         return
     }
+    if newHotkey = newCaseHotkey {
+        MsgBox(GetText("hotkeys_same_error"), AppName, "Icon!")
+        return
+    }
     
-    ; Применить новый хоткей
-    if newHotkey != CurrentHotkey {
-        if !ChangeHotkey(newHotkey) {
-            return  ; Ошибка уже показана в ChangeHotkey
-        }
+    ; Применить новые хоткеи
+    if !ChangeHotkeys(newHotkey, newCaseHotkey) {
+        return  ; Ошибка уже показана в ChangeHotkeys
     }
     
     ; Применить настройку автозагрузки
@@ -3110,12 +3195,13 @@ FormatHotkey(hk) {
 ; УПРАВЛЕНИЕ ГОРЯЧИМИ КЛАВИШАМИ
 ; ============================================================
 
-RegisterHotkey(hk) {
+; Зарегистрировать хоткей для действия. При ошибке показывает сообщение.
+RegisterHotkey(hk, action) {
     try {
-        Hotkey(hk, ConvertSelection, "On")
+        Hotkey(hk, action, "On")
         return true
     } catch as e {
-        MsgBox(GetText("hotkey_register_error") . FormatHotkey(hk) . "`n`n" . e.Message, AppName, "Icon!")
+        MsgBox(GetText("hotkey_register_error") . FormatHotkey(hk) . GetText("hotkey_used_error") . e.Message, AppName, "Icon!")
         return false
     }
 }
@@ -3129,88 +3215,107 @@ UnregisterHotkey(hk) {
     }
 }
 
-ChangeHotkey(newHotkey) {
-    global CurrentHotkey
+; Переназначить оба хоткея. Старые снимаются до регистрации новых,
+; чтобы их можно было поменять местами. При ошибке откатывает и возвращает false.
+ChangeHotkeys(newHotkey, newCaseHotkey) {
+    global CurrentHotkey, CurrentCaseHotkey
     
-    ; Попытаться зарегистрировать новый хоткей
-    try {
-        Hotkey(newHotkey, ConvertSelection, "On")
-    } catch as e {
-        MsgBox(GetText("hotkey_register_error") . FormatHotkey(newHotkey) . GetText("hotkey_used_error") . e.Message, AppName, "Icon!")
-        return false
+    if newHotkey = CurrentHotkey && newCaseHotkey = CurrentCaseHotkey
+        return true
+    
+    UnregisterHotkey(CurrentHotkey)
+    UnregisterHotkey(CurrentCaseHotkey)
+    
+    if RegisterHotkey(newHotkey, ConvertSelection) && RegisterHotkey(newCaseHotkey, FlipCaseSelection) {
+        CurrentHotkey := newHotkey
+        CurrentCaseHotkey := newCaseHotkey
+        return true
     }
     
-    ; Отключить старый хоткей
-    UnregisterHotkey(CurrentHotkey)
-    
-    ; Обновить текущий хоткей
-    CurrentHotkey := newHotkey
-    return true
+    ; Откат: снять то, что успело зарегистрироваться, и вернуть старые хоткеи
+    UnregisterHotkey(newHotkey)
+    UnregisterHotkey(newCaseHotkey)
+    try Hotkey(CurrentHotkey, ConvertSelection, "On")
+    try Hotkey(CurrentCaseHotkey, FlipCaseSelection, "On")
+    return false
 }
 
 ; ============================================================
 ; РАБОТА С БУФЕРОМ ОБМЕНА
 ; ============================================================
 
-; Основной обработчик горячей клавиши
-ConvertSelection(*) {
+; Заменить выделенный текст результатом transform(text), сохранив буфер обмена.
+; transform возвращает "" если преобразование невозможно — тогда текст не трогаем.
+; Возвращает вставленный текст или "" если ничего не заменено.
+ReplaceSelection(transform) {
     ; Сохранить текущее содержимое буфера
     savedClipboard := ClipboardAll()
     
-    ; Очистить буфер
+    ; Очистить буфер и скопировать выделение
     A_Clipboard := ""
-    
-    ; Скопировать выделение
     Send("^c")
     
     ; Ждать появления данных в буфере (макс 500мс)
-    if !ClipWait(0.5) {
-        ; Нет выделения или таймаут - восстановить буфер и выйти
-        A_Clipboard := savedClipboard
-        return
+    result := ""
+    if ClipWait(0.5) && A_Clipboard != "" {
+        result := transform(A_Clipboard)
     }
     
-    ; Получить текст
-    selectedText := A_Clipboard
-    
-    ; Проверить что есть текст
-    if selectedText = "" {
-        A_Clipboard := savedClipboard
-        return
+    if result != "" {
+        ; Вставить результат и подождать завершения вставки
+        A_Clipboard := result
+        Send("^v")
+        Sleep(100)
     }
+    
+    ; Восстановить оригинальное содержимое буфера
+    A_Clipboard := savedClipboard
+    return result
+}
+
+; Обработчик хоткея смены раскладки
+ConvertSelection(*) {
+    layoutInfo := ""
     
     ; Определить исходную и целевую раскладки и преобразовать
-    layoutInfo := DetectSourceLayout(selectedText)
-    
-    ; Проверить что раскладки определены
-    if layoutInfo.sourceCode = "" || layoutInfo.targetCode = "" {
-        A_Clipboard := savedClipboard
-        return
+    convert(text) {
+        layoutInfo := DetectSourceLayout(text)
+        if layoutInfo.sourceCode = "" || layoutInfo.targetCode = ""
+            return ""
+        return ConvertTextDynamic(text, layoutInfo.sourceCode, layoutInfo.targetCode)
     }
     
-    ; Конвертировать текст
-    convertedText := ConvertTextDynamic(selectedText, layoutInfo.sourceCode, layoutInfo.targetCode)
-    
-    ; Записать результат в буфер
-    A_Clipboard := convertedText
-    
-    ; Вставить
-    Send("^v")
-    
-    ; Подождать завершения вставки
-    Sleep(100)
+    convertedText := ReplaceSelection(convert)
+    if convertedText = ""
+        return
     
     ; Если больше 2 раскладок - восстановить выделение текста
     if InstalledLayouts.Length > 2 {
-        textLen := StrLen(convertedText)
-        Send("+{Left " . textLen . "}")
+        Send("+{Left " . StrLen(convertedText) . "}")
     }
     
     ; Переключить системную раскладку на целевую
     SwitchToLayout(layoutInfo.targetCode)
+}
+
+; Обработчик хоткея смены регистра
+FlipCaseSelection(*) {
+    if ReplaceSelection(FlipCase) = ""
+        return
     
-    ; Восстановить оригинальное содержимое буфера
-    A_Clipboard := savedClipboard
+    ; Текст набран с включённым Caps Lock — выключить его, чтобы дальше печатать нормально
+    if GetKeyState("CapsLock", "T")
+        SetCapsLockState("Off")
+}
+
+; Инвертировать регистр каждой буквы: "pRIVET" → "Privet"
+FlipCase(text) {
+    result := ""
+    loop parse text {
+        upper := StrUpper(A_LoopField)
+        result .= (A_LoopField == upper) ? StrLower(A_LoopField) : upper
+    }
+    return result
 }
 
 ; Переключить системную раскладку клавиатуры по коду языка
