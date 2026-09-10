@@ -3251,15 +3251,15 @@ ReplaceSelection(transform) {
     ; Сохранить текущее содержимое буфера
     savedClipboard := ClipboardAll()
     
-    ; Очистить буфер и скопировать выделение
-    A_Clipboard := ""
-    Send("^c")
+    text := CopySelection()
     
-    ; Ждать появления данных в буфере (макс 500мс)
-    result := ""
-    if ClipWait(0.5) && A_Clipboard != "" {
-        result := transform(A_Clipboard)
+    ; Ничего не выделено — выделить текущую строку целиком
+    if text = "" {
+        Send("{Home}+{End}")
+        text := CopySelection()
     }
+    
+    result := (text != "") ? transform(text) : ""
     
     if result != "" {
         ; Вставить результат и подождать завершения вставки
@@ -3271,6 +3271,15 @@ ReplaceSelection(transform) {
     ; Восстановить оригинальное содержимое буфера
     A_Clipboard := savedClipboard
     return result
+}
+
+; Скопировать выделенный текст через буфер обмена; "" если ничего не выделено
+CopySelection() {
+    A_Clipboard := ""
+    Send("^c")
+    
+    ; Ждать появления данных в буфере (макс 500мс)
+    return ClipWait(0.5) ? A_Clipboard : ""
 }
 
 ; Обработчик хоткея смены раскладки
