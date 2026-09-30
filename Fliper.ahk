@@ -8,7 +8,7 @@ Persistent
 
 ; Глобальные переменные
 global AppName := "Fliper"
-global AppVersion := "1.2.0"
+global AppVersion := "1.2.1"
 global SettingsDir := A_AppData . "\Fliper"
 global SettingsFile := SettingsDir . "\settings.ini"
 global CurrentHotkey := "^Home"       ; Ctrl+Home по умолчанию — смена раскладки
@@ -3521,7 +3521,13 @@ BuildConversionMap(sourceCode, targetCode) {
             
             ; С Shift
             if sourceChars[2] != "" && targetChars[2] != "" {
-                conversionMap[sourceChars[2]] := targetChars[2]
+                ; "/" на Shift (ЙЦУКЕН: Shift+\, QWERTZ: Shift+7) обычно набран цифровым блоком
+                ; или в другой раскладке, а не ради "|" или "&" — оставить как есть.
+                ; Если на месте "/" буква (арабская: Shift+ل → "L"), конвертировать как обычно.
+                if sourceChars[2] = "/" && GetCharCategory(Ord(targetChars[2])) = "other"
+                    conversionMap["/"] := "/"
+                else
+                    conversionMap[sourceChars[2]] := targetChars[2]
             }
         }
     }

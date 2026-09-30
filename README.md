@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Universal keyboard layout & case converter supporting 37 languages • Version 1.2.0
+  Universal keyboard layout & case converter supporting 37 languages • Version 1.2.1
 </p>
 
 ---
